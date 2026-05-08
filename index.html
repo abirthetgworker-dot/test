@@ -1,0 +1,96 @@
+<style>
+body{
+        height: 97vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background-color: #f4f4f4;
+        font-family: times new roman;
+}
+        #container{
+                height:50vh;
+                width: 90vw;
+                position: relative;
+                padding: 21px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+        }
+       .title{
+               font-size: 1.3em;
+       }
+      #input{
+              height: 5vh;
+              width: 80vw;
+              border: none;
+              outline: none;
+              padding-left: 20px;
+              border-radius: 1000px;
+      }
+     button{
+        display: inline-block;
+        padding: 10px 40px;
+        margin: 10px;
+        border-radius: 1000px;
+        border: none;
+        background-color: #C9C434;
+        color: #000;
+        font-weight: 700;
+        font-family: times new roman;
+     }
+</style>
+
+<div id="container">
+ <h2 class="title">Conform That You are not a Robot</h2>
+<input id="input" placeholder="Type here...">
+<h4 class="pTitle">Type The captcha on the input field: </h4>
+<p class="password"></p>
+<button onclick="getNew()">Get new</button>
+<button onclick="submit()">Submit</button>
+<p class="check"></p>
+</div>
+
+<script>
+  const check = document.querySelector('.check');
+const password = document.querySelector('.password');
+ const input = document.querySelector('#input');
+
+   let pass = '' ;
+   let savePass = '';
+   
+   const items = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+for (let i = 0; i < 6; i++) {
+        const math = Math.floor(Math.random() * items.length);
+        savePass += items[math];
+}
+password.innerHTML = savePass
+ function getNew(){
+   const items = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+   for(let i = 0; i < 6; i++ ){
+      const math = Math.floor( Math.random() * items.length ) ;
+      pass += items[math];
+   }
+   
+   password.innerHTML = pass;
+   savePass = pass;
+   pass = '';
+ }
+ function submit(){
+         if(savePass === ''){
+                 check.innerHTML = 'Please Generate a Password'
+         }
+        else if (input.value === '') {
+             check.style.color = "900"
+              check.innerHTML = `Please Type this password ${savePass}`
+         }
+        else if(savePass === input.value ){
+                check.style.color = "090";
+                check.innerHTML = 'Thanks For helping us From bot!';
+        }else{
+                check.style.color = "900"
+                check.innerHTML = 'Incorrect, Please Try again';
+        }
+ }
+</script>
